@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "odp-oasdiff"
+version = "0.1.0.dev1"
+description = "oasdiff integration for the Open Data Products SDK"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = ["open-data-products>=1.0.0.dev1"]
+
+[project.urls]
+Repository = "https://github.com/Open-Data-Product-Initiative/oasdiff-integration"
+
+[project.scripts]
+odp-oasdiff = "odp_oasdiff.cli:main"
+
+[project.entry-points."open_data_products.plugins.v1"]
+odp-oasdiff = "odp_oasdiff:PLUGIN_DESCRIPTOR"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+odp_oasdiff = ["plugin.json"]
+
+[tool.setuptools.data-files]
+"share/open-data-products/odp-oasdiff/skills/odp-oasdiff-setup" = ["skills/odp-oasdiff-setup/SKILL.md"]
+
+[tool.maysano.plugin-build]
+native-modules = ["odp_oasdiff.cli"]
+skills-directory = "skills"

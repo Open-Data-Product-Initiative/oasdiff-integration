@@ -1,0 +1,24 @@
+{
+  "id": "odp-oasdiff",
+  "contract": "1.0",
+  "sdk_requirement": ">=1.0.0.dev1",
+  "root_command": "odp-oasdiff",
+  "setup_command": [
+    "odp-oasdiff",
+    "setup"
+  ],
+  "licensing": {
+    "kind": "open"
+  },
+  "capabilities": [
+    {
+      "id": "odp-oasdiff.setup",
+      "description": "Report installed SDK discovery and available commands.",
+      "access": "open",
+      "interfaces": [
+        "cli",
+        "skill"
+      ]
+    }
+  ]
+}
