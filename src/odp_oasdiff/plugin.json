@@ -19,6 +19,16 @@
         "cli",
         "skill"
       ]
+    },
+    {
+      "id": "odp-oasdiff.breaking",
+      "description": "Check a proposed OpenAPI description for consumer-breaking changes.",
+      "access": "open",
+      "interfaces": [
+        "cli",
+        "python",
+        "skill"
+      ]
     }
   ]
 }

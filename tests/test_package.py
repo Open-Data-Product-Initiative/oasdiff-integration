@@ -13,7 +13,11 @@ def test_installed_plugin():
         record for record in discover_plugins() if record["id"] == "odp-oasdiff"
     ]
     assert plugin["status"] == "declared"
-    output = subprocess.check_output(["odp-oasdiff", "setup", "--json"], text=True)
+    assert plugin["licensing"] == {"kind": "open"}
+    assert all(cap["access"] == "open" for cap in plugin["capabilities"])
+    output = subprocess.check_output(
+        ["open-data-products", "oasdiff", "setup", "--json"], text=True
+    )
     report = json.loads(output)
     assert report["ok"]
     assert report["capabilities"] == [cap["id"] for cap in plugin["capabilities"]]
