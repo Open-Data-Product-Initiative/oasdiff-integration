@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "odp-oasdiff"
-version = "0.1.0.dev1"
+version = "0.1.0.dev2"
 description = "oasdiff integration for the Open Data Products SDK"
 readme = "README.md"
 license = "Apache-2.0"
@@ -21,6 +21,9 @@ odp-oasdiff = "odp_oasdiff.cli:main"
 [project.entry-points."open_data_products.plugins.v1"]
 odp-oasdiff = "odp_oasdiff:PLUGIN_DESCRIPTOR"
 
+[project.entry-points."open_data_products.cli.v1"]
+oasdiff = "odp_oasdiff.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
@@ -29,6 +32,9 @@ odp_oasdiff = ["plugin.json"]
 
 [tool.setuptools.data-files]
 "share/open-data-products/odp-oasdiff/skills/odp-oasdiff-setup" = ["skills/odp-oasdiff-setup/SKILL.md"]
+
+"share/open-data-products/odp-oasdiff/skills/odp-oasdiff-breaking" = ["skills/odp-oasdiff-breaking/SKILL.md"]
+"share/open-data-products/odp-oasdiff/skills/odp-oasdiff-breaking/assets" = ["skills/odp-oasdiff-breaking/assets/*.yaml"]
 
 [tool.maysano.plugin-build]
 native-modules = ["odp_oasdiff.cli"]
