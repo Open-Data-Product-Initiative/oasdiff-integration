@@ -1,0 +1,23 @@
+openapi: 3.0.3
+info:
+  title: Warehouse stock availability
+  version: 1.1.0
+paths:
+  /stock-levels:
+    get:
+      operationId: listStockLevels
+      responses:
+        '200':
+          description: Available units by SKU
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [sku, available_units]
+                  properties:
+                    sku:
+                      type: string
+                    available_units:
+                      type: integer

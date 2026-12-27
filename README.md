@@ -11,6 +11,8 @@ Enable [`odp-oasdiff-breaking`](skills/odp-oasdiff-breaking/SKILL.md) in your ag
 The skill calls `open-data-products oasdiff breaking` with your files and explains
 the plugin's result. To try the bundled data, ask the skill to run its example.
 
+Try the [warehouse stock API delivery case](examples/customer-delivery/README.md) to run the customer’s checks on the first and revised deliveries.
+
 ## Install and verify
 
 Install the [upstream oasdiff CLI v1.46.0](https://github.com/oasdiff/oasdiff/releases/tag/v1.46.0) and make its executable available on `PATH`.
