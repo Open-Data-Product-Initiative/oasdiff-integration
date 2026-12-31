@@ -31,9 +31,9 @@ where = ["src"]
 odp_oasdiff = ["plugin.json"]
 
 [tool.setuptools.data-files]
-"share/open-data-products/odp-oasdiff/skills/odp-oasdiff-setup" = ["skills/odp-oasdiff-setup/SKILL.md"]
+"share/open-data-products/odp-oasdiff/skills/odp-oasdiff-setup" = ["skills/odp-oasdiff-setup/SKILL.md", "skills/odp-oasdiff-setup/RELEASE-HISTORY.md"]
 
-"share/open-data-products/odp-oasdiff/skills/odp-oasdiff-breaking" = ["skills/odp-oasdiff-breaking/SKILL.md"]
+"share/open-data-products/odp-oasdiff/skills/odp-oasdiff-breaking" = ["skills/odp-oasdiff-breaking/SKILL.md", "skills/odp-oasdiff-breaking/RELEASE-HISTORY.md"]
 "share/open-data-products/odp-oasdiff/skills/odp-oasdiff-breaking/assets" = ["skills/odp-oasdiff-breaking/assets/*.yaml"]
 
 [tool.maysano.plugin-build]

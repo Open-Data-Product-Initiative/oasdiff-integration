@@ -16,9 +16,8 @@ def test_installed_skill_runs_the_plugin():
         if item.name == "SKILL.md" and item.parent.name == "odp-oasdiff-breaking"
     ]
     skill = dist.locate_file(skill_path)
-    example = (
-        skill.read_text(encoding="utf-8").split("```sh\n", 1)[1].split("\n```", 1)[0]
-    )
+    steps = skill.read_text(encoding="utf-8").split("\n## Steps\n", 1)[1].split("\n## ", 1)[0]
+    example = steps.split("```sh\n", 1)[1].split("\n```", 1)[0]
     command = shlex.split(example)
     assert command[:3] == ["open-data-products", "oasdiff", "breaking"]
     result = subprocess.run(command, cwd=skill.parent, capture_output=True, text=True)
