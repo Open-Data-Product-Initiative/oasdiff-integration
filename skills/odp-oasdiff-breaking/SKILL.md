@@ -47,7 +47,17 @@ For each required commercial plugin, check whether the user already has a valid 
 
 ### Task-specific checks
 
-Check `open-data-products --version` and the operation’s help in the selected environment. If the SDK is missing, install it with `python -m pip install open-data-products` and recheck. Check `python -m pip show odp-oasdiff`. The store ID is `oasdiff`. Follow the integration’s source installation instructions for a matching SDK revision if the distribution is missing. [Installation guide](https://github.com/Open-Data-Product-Initiative/oasdiff-integration#install-and-verify).
+Check `oasdiff --version` first. If the engine is missing, obtain the archive for this OS and architecture from the [upstream v1.46.0 release](https://github.com/oasdiff/oasdiff/releases/tag/v1.46.0), verify it against the published checksums, and put the extracted executable on the project’s PATH. Recheck its version.
+
+Use the project’s Python 3.12 environment. Check `open-data-products oasdiff setup --json` first. If a dependency is missing, install it with permission:
+
+```sh
+python -m pip install "open-data-products @ git+https://github.com/Open-Data-Product-Initiative/odp-agent-sdk.git@ad07ef51cc6985e9c09bcee70838ccb333ecef8d" "odp-oasdiff @ git+https://github.com/Open-Data-Product-Initiative/oasdiff-integration.git@29eb308abbc707c71000dd6a8e52c01361e57d7d"
+```
+
+Recheck `open-data-products --version`, `python -m pip check`, and `open-data-products oasdiff setup --json` in the same environment before resuming.
+
+Check `python -m pip show odp-oasdiff`. The store ID is `oasdiff`. [Installation guide](https://github.com/Open-Data-Product-Initiative/oasdiff-integration#install-and-verify).
 
 ## Steps
 
